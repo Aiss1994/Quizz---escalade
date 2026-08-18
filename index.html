@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Format d'Escalade · Branded Cars France</title>
+<style>
+  :root{--g:#2A9C64;--glt:#DEF0E5;--gdk:#1A6B3C;--bl:#2563A8;--blt:#D6E4F7;--rd:#C0392B;--rlt:#FADBD8;--yw:#B7950B;--ylt:#FEF9E7;--pu:#6C3483;--plt:#E8DAEF;--og:#E8732A;--ogl:#FDF0E6;--dk:#06160E;--gy:#6B7280;--gylt:#F5F7FA;--br:#CBD5E1;--wh:#fff;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F0F4F1;color:var(--dk);padding-bottom:80px;}
+  .topbar{background:var(--dk);border-bottom:4px solid var(--g);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+  .topbar .brand{color:var(--g);font-size:18px;font-weight:700;}.topbar .sub{color:#7FB87A;font-size:11px;margin-top:2px;}
+  .pill{background:#1F2D1F;border:1px solid var(--g);border-radius:20px;padding:6px 14px;text-align:center;}
+  .pill .pn{color:var(--g);font-size:16px;font-weight:700;}.pill .ps{color:#7FB87A;font-size:10px;}
+  .pbar{height:5px;background:#1F2D1F;}.pbar-fill{height:5px;background:var(--g);transition:width .3s;width:0%;}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 14px 0;}
+  .intro{background:var(--wh);border:1px solid var(--br);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+  .intro-h{background:var(--dk);padding:26px 30px;}.intro-h h1{color:var(--wh);font-size:22px;font-weight:700;margin-bottom:5px;}.intro-h p{color:#7FB87A;font-size:13px;}
+  .intro-b{padding:20px 30px;}
+  .chips{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .chip{display:flex;align-items:center;gap:8px;background:var(--gylt);border-radius:8px;padding:9px 13px;font-size:13px;}
+  .chip strong{color:var(--dk);}.chip span{color:var(--gy);}
+  .mod-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .mod-tag{border-radius:6px;padding:5px 11px;font-size:11px;font-weight:600;border:1.5px solid;}
+  .sep{display:flex;align-items:center;gap:10px;margin:28px 0 14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+  .sep-l{flex:1;height:2px;}
+  .card{background:var(--wh);border:1px solid var(--br);border-radius:10px;margin-bottom:18px;overflow:hidden;}
+  .card-h{display:flex;align-items:center;gap:12px;padding:14px 18px 0;}
+  .qnum{min-width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--wh);flex-shrink:0;}
+  .qtag{font-size:10px;font-weight:600;border-radius:4px;padding:2px 8px;border:1.5px solid;text-transform:uppercase;letter-spacing:.04em;}
+  .qtext{padding:11px 18px 10px;font-size:14px;font-weight:600;line-height:1.5;}
+  .sit{margin:0 18px 14px;border-radius:9px;overflow:hidden;border:1.5px solid var(--yw);}
+  .sit-h{background:var(--dk);padding:7px 14px;}.sit-h span{color:var(--yw);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+  .sit-b{background:var(--ylt);padding:13px 15px;font-size:13px;color:var(--dk);line-height:1.6;font-family:'Courier New',monospace;}
+  .sit-b strong{color:var(--yw);font-family:inherit;}
+  .opts{padding:0 18px 10px;display:flex;flex-direction:column;gap:7px;}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:7px;border:1.5px solid var(--br);cursor:pointer;transition:all .12s;font-size:13.5px;line-height:1.4;}
+  .opt:hover{border-color:var(--g);background:var(--glt);}
+  .opt input{margin-top:2px;accent-color:var(--g);flex-shrink:0;}
+  .opt.ok{border-color:var(--gdk);background:#CDEEE3;}.opt.ko{border-color:var(--rd);background:var(--rlt);}
+  .opt.missed{border-color:var(--g);background:var(--glt);opacity:.75;}.opt.off{cursor:default;pointer-events:none;}
+  .fb{margin:0 18px 14px;padding:12px 14px;border-radius:8px;font-size:12.5px;line-height:1.6;display:none;}
+  .fb.show{display:block;}.fb.ok{background:#CDEEE3;border:1px solid var(--gdk);color:var(--gdk);}.fb.ko{background:var(--rlt);border:1px solid var(--rd);color:var(--rd);}
+  .card-f{padding:0 18px 18px;}
+  .btn-val{background:var(--g);color:var(--wh);border:none;border-radius:7px;padding:9px 22px;font-size:13px;font-weight:600;cursor:pointer;}
+  .btn-val:hover{background:var(--gdk);}.btn-val:disabled{background:var(--br);color:var(--gy);cursor:default;}
+  #score{display:none;background:var(--wh);border:1px solid var(--br);border-radius:10px;overflow:hidden;margin-top:8px;}
+  .sc-h{background:var(--dk);padding:24px 30px;text-align:center;}.sc-h h2{color:var(--wh);font-size:20px;font-weight:700;margin-bottom:5px;}
+  .sc-num{font-size:52px;font-weight:700;margin:14px 0 2px;}.sc-lbl{font-size:14px;margin-bottom:14px;}
+  .sc-b{padding:22px 30px;}
+  .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px;}
+  .sc-cell{border-radius:8px;padding:14px;text-align:center;border:1px solid var(--br);}
+  .sc-cell .n{font-size:28px;font-weight:700;}.sc-cell .l{font-size:11px;color:var(--gy);margin-top:2px;}
+  .banner{border-radius:8px;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-bottom:20px;border:1px solid;}
+  .ms-sc{margin-bottom:22px;}.ms-sc h3{font-size:13px;font-weight:700;margin-bottom:10px;}
+  .ms-r{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .ms-l{font-size:11.5px;color:var(--gy);min-width:200px;}
+  .ms-b{flex:1;background:var(--gylt);border-radius:4px;height:14px;overflow:hidden;}
+  .ms-f{height:14px;border-radius:4px;transition:width .5s;}
+  .ms-n{font-size:11px;font-weight:700;min-width:36px;text-align:right;}
+  .idform{background:var(--gylt);border:1px solid var(--br);border-radius:9px;padding:20px 22px;margin-bottom:18px;}
+  .idform h3{font-size:14px;font-weight:700;margin-bottom:3px;}.idform p{font-size:12.5px;color:var(--gy);margin-bottom:14px;}
+  .frow{display:flex;gap:10px;flex-wrap:wrap;}
+  .fg{flex:1;min-width:160px;}.fg label{display:block;font-size:11px;font-weight:600;color:var(--gy);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;}
+  .fg input{width:100%;padding:9px 11px;border:1.5px solid var(--br);border-radius:7px;font-size:13px;font-family:inherit;}
+  .fg input:focus{outline:none;border-color:var(--g);}
+  .btn-send{background:var(--g);color:var(--wh);border:none;border-radius:7px;padding:11px 0;font-size:13.5px;font-weight:600;cursor:pointer;width:100%;margin-top:13px;}
+  .btn-send:hover{background:var(--gdk);}.btn-send:disabled{background:var(--br);color:var(--gy);cursor:default;}
+  .sstatus{margin-top:10px;padding:11px 14px;border-radius:7px;font-size:13px;display:none;}
+  .sstatus.ok{background:#CDEEE3;border:1px solid var(--gdk);color:var(--gdk);display:block;}
+  .sstatus.ko{background:var(--rlt);border:1px solid var(--rd);color:var(--rd);display:block;}
+  .sstatus.loading{background:var(--ylt);border:1px solid var(--yw);color:#7A5A00;display:block;}
+  .btn-retry{background:var(--dk);color:var(--wh);border:none;border-radius:7px;padding:11px 26px;font-size:13px;font-weight:600;cursor:pointer;display:block;margin:0 auto;}
+  .btn-retry:hover{background:#1F2D1F;}
+  @media(max-width:600px){.topbar,.intro-b,.sc-b{padding-left:14px;padding-right:14px;}.sc-grid{grid-template-columns:1fr 1fr;}.frow{flex-direction:column;}.ms-l{min-width:130px;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><div class="brand">Bolt · Branded Cars France</div><div class="sub">Quiz — Format d'escalade &amp; Remontée d'anomalies · Août 2026</div></div>
+  <div class="pill"><div class="pn" id="pn">0/20</div><div class="ps">questions répondues</div></div>
+</div>
+<div class="pbar"><div class="pbar-fill" id="pb"></div></div>
+
+<div class="wrap">
+  <div class="intro">
+    <div class="intro-h">
+      <h1>Quiz — Format d'escalade Branded Cars</h1>
+      <p>Quand escalader · Les 4 étapes · Template Slack · Niveaux d'urgence · Cas pratiques · Août 2026</p>
+    </div>
+    <div class="intro-b">
+      <div class="chips">
+        <div class="chip">📋 <div><strong>20 questions</strong><br><span>QCM + situations réelles</span></div></div>
+        <div class="chip">🎯 <div><strong>Objectif ≥ 80 %</strong><br><span>16 bonnes réponses min.</span></div></div>
+        <div class="chip">📤 <div><strong>Google Sheet dédié</strong><br><span>Résultats séparés</span></div></div>
+      </div>
+      <div class="mod-nav">
+        <span class="mod-tag" style="color:#C0392B;border-color:#C0392B;background:#FADBD8;">S1 — Quand escalader ? (5 Q)</span>
+        <span class="mod-tag" style="color:#2563A8;border-color:#2563A8;background:#D6E4F7;">S2 — Les 4 étapes (5 Q)</span>
+        <span class="mod-tag" style="color:#2A9C64;border-color:#2A9C64;background:#DEF0E5;">S3 — Template & champs (5 Q)</span>
+        <span class="mod-tag" style="color:#B7950B;border-color:#B7950B;background:#FEF9E7;">S4 — Urgence & cas pratiques (5 Q)</span>
+      </div>
+      <p style="font-size:12px;color:var(--gy);">Certaines questions présentent une situation concrète à analyser. Lis attentivement avant de répondre.</p>
+    </div>
+  </div>
+
+  <div id="qz"></div>
+
+  <div id="score">
+    <div class="sc-h"><h2>Résultat — Quiz Escalade</h2><div class="sc-num" id="scn"></div><div class="sc-lbl" id="scl"></div></div>
+    <div class="sc-b">
+      <div class="sc-grid">
+        <div class="sc-cell" style="border-color:#2A9C64;background:#DEF0E5;"><div class="n" style="color:#1A6B3C;" id="sc-ok">—</div><div class="l">Bonnes réponses</div></div>
+        <div class="sc-cell" style="border-color:#C0392B;background:#FADBD8;"><div class="n" style="color:#C0392B;" id="sc-ko">—</div><div class="l">Erreurs</div></div>
+        <div class="sc-cell" style="border-color:#CBD5E1;background:#F5F7FA;"><div class="n" style="color:#6B7280;" id="sc-pt">—</div><div class="l">Score</div></div>
+      </div>
+      <div class="ms-sc"><h3>Score par section</h3><div id="ms-rows"></div></div>
+      <div class="banner" id="banner"></div>
+      <div class="idform">
+        <h3>📤 Envoyer mes résultats</h3>
+        <p>Renseigne ton prénom et nom pour enregistrer ton score.</p>
+        <div class="frow">
+          <div class="fg"><label>Prénom</label><input type="text" id="fp" placeholder="Marie" autocomplete="given-name"></div>
+          <div class="fg"><label>Nom</label><input type="text" id="fn" placeholder="Dupont" autocomplete="family-name"></div>
+        </div>
+        <button class="btn-send" id="bs" onclick="send()">Envoyer mes résultats →</button>
+        <div class="sstatus" id="ss"></div>
+      </div>
+      <button class="btn-retry" onclick="restart()">🔄 Recommencer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const URL_GAS='https://script.google.com/macros/s/AKfycbz_RcMkjstABYD21wXkvyShcPTsCqsYMl3VDxmOkwl2zppvMigfRdd9sXLieJ58JVm8Aw/exec';
+
+const SECS=[
+  {id:'S1',name:'Quand escalader ?',color:'#C0392B',bg:'#FADBD8',dark:'#7B241C',count:5},
+  {id:'S2',name:'Les 4 étapes',color:'#2563A8',bg:'#D6E4F7',dark:'#1A4A8C',count:5},
+  {id:'S3',name:'Template & champs',color:'#2A9C64',bg:'#DEF0E5',dark:'#1A6B3C',count:5},
+  {id:'S4',name:'Urgence & cas pratiques',color:'#B7950B',bg:'#FEF9E7',dark:'#7A5A00',count:5},
+];
+
+function sit(t){return `<div class="sit"><div class="sit-h"><span>📋 Situation</span></div><div class="sit-b">${t}</div></div>`;}
+
+const QS=[
+// ══ S1 — Quand escalader ? ══
+{s:0,
+ q:"Quelle est la définition d'un cas récurrent qui nécessite une escalade ?",
+ o:["Un seul ticket inhabituel suffisamment grave pour alerter immédiatement","Plusieurs tickets du même type sur une courte période, suggérant un problème systémique","Tout ticket dont le chauffeur se plaint plus de deux fois","Un ticket non résolu depuis plus de 48h"],
+ c:1,e:"Cas récurrent = plusieurs tickets du même type sur une courte période → indique un problème systémique. Exemples : même erreur de paiement sur plusieurs chauffeurs, statut FAILED en masse, notifications non reçues simultanément. Seuil indicatif : ≥ 3 cas similaires sur une même semaine."},
+
+{s:0,
+ q:"Lequel de ces exemples correspond à un CAS ANORMAL (pas récurrent) qui nécessite une escalade immédiate ?",
+ o:["3 chauffeurs avec la même erreur de paiement sur la semaine","Plusieurs notifications non reçues en même temps","Suspicion de fraude sur un seul véhicule (statut VERIFIED_NOT_OK)","4 demandes de re-tagging sur le même mois"],
+ c:2,e:"Un cas anormal = UN seul cas suffisamment inhabituel pour alerter l'équipe Bolt immédiatement. Exemples : suspicion de fraude (VERIFIED_NOT_OK), montant de compensation anormalement élevé, bug Admin ou Beehive impactant le traitement, comportement non couvert par les process. Pas besoin d'en avoir plusieurs."},
+
+{s:0,
+ q:"Un agent reçoit 2 tickets similaires sur la semaine concernant des photos FAILED sur des stickers conformes. Doit-il escalader ?",
+ extra:sit("Lundi : ticket FAILED photo conforme. Jeudi : deuxième ticket identique. <strong>Aucun autre cas observé.</strong>"),
+ o:["Oui — 2 tickets similaires suffisent toujours pour escalader","Non — le seuil indicatif est de ≥ 3 cas similaires sur une même semaine. Surveiller et escalader dès le 3e cas similaire","Non — les photos FAILED ne nécessitent jamais d'escalade","Oui — tout cas FAILED doit être remonté immédiatement"],
+ c:1,e:"Le seuil indicatif pour les cas récurrents est ≥ 3 cas similaires sur une même semaine. Avec 2 cas, l'agent doit surveiller mais pas nécessairement escalader. En cas de doute, la règle de base s'applique : mieux vaut remonter trop tôt que trop tard."},
+
+{s:0,
+ q:"Quelle est la règle de base concernant les escalades en cas de doute ?",
+ o:["Ne remonter que si l'on est certain à 100 % qu'il s'agit d'une anomalie","Attendre la validation du Team Lead avant toute escalade","Mieux vaut remonter une info qui n'en valait pas la peine plutôt que laisser passer une anomalie silencieuse","Ne remonter que les cas qui impactent le paiement des chauffeurs"],
+ c:2,e:"Règle de base : mieux vaut remonter une info qui n'en valait pas la peine plutôt que de laisser passer une anomalie silencieuse. L'équipe Bolt préfère trop d'alertes que pas assez. Cette règle s'applique aussi au choix du niveau d'urgence : en cas de doute, préférer le niveau supérieur."},
+
+{s:0,
+ q:"Parmi ces situations, laquelle NE nécessite PAS d'escalade immédiate ?",
+ o:["Un bug Beehive empêche le traitement de plusieurs tickets","Un montant de compensation anormalement élevé sur un compte chauffeur","Un chauffeur qui contacte le support pour la 3e fois sur le même sujet","Plusieurs chauffeurs signalent ne pas avoir reçu leur notification photo le même jour"],
+ c:2,e:"Un chauffeur qui contacte plusieurs fois sur le même sujet = cas support normal à traiter via Beehive. Ce n'est pas une anomalie systémique. En revanche : bug Beehive/Admin, montant anormal, notifications non reçues simultanément → escalade nécessaire."},
+
+// ══ S2 — Les 4 étapes ══
+{s:1,
+ q:"Dans quel ordre doit-on effectuer les 4 étapes avant d'envoyer une escalade ?",
+ o:["Envoyer → Collecter → Vérifier → Identifier","Identifier le pattern → Vérifier dans Admin → Collecter les informations → Envoyer dans le channel","Vérifier dans Admin → Identifier → Collecter → Envoyer","Collecter les informations → Identifier → Vérifier → Envoyer"],
+ c:1,e:"L'ordre des 4 étapes est : 1) Identifier le pattern (est-ce récurrent ?). 2) Vérifier dans Admin (confirmer l'anomalie). 3) Collecter les informations requises (Driver ID, plaque, ticket, contexte). 4) Envoyer dans le channel Slack avec le format standard."},
+
+{s:1,
+ q:"Lors de l'étape 2, quels outils doit-on utiliser pour vérifier une anomalie liée aux photos ?",
+ o:["Uniquement le fichier de paiement","Bolt Admin (Branding Tags et Verification Requests)","Infobip pour contacter les chauffeurs concernés","Agendize pour voir les RDV des chauffeurs"],
+ c:1,e:"Étape 2 : vérifier dans Bolt Admin — pour les anomalies photo, consulter les onglets Branding Tags et Verification Requests. Pour les anomalies de compensation, consulter le fichier de paiement. L'objectif est de confirmer que le problème ne vient pas du côté chauffeur avant d'alerter l'équipe Bolt."},
+
+{s:1,
+ q:"Lors de l'étape 3, quelles informations faut-il collecter pour les exemples de cas ?",
+ o:["Uniquement le Driver ID et la description du problème","Driver ID · Plaque · Référence du ticket Beehive · Commentaire / contexte spécifique","Plaque · Ville · Nombre de courses · Montant perçu","Driver ID · Email chauffeur · Numéro de téléphone · Description"],
+ c:1,e:"Pour chaque exemple de cas : Driver ID + Plaque + Référence ticket Beehive + Commentaire/contexte. Ce sont les 4 informations minimales. Le contexte spécifique (véhicule partagé, statut, montant particulier…) est essentiel pour que l'équipe Bolt retrouve le cas immédiatement dans Admin."},
+
+{s:1,
+ q:"Un agent identifie un pattern de paiement manquant. Il envoie directement le message Slack sans vérifier dans Admin. Quelle règle viole-t-il ?",
+ extra:sit("L'agent voit 4 tickets similaires sur la semaine et envoie immédiatement son escalade dans le channel <strong>sans avoir ouvert Admin</strong>."),
+ o:["Aucune règle — il peut envoyer dès qu'il a 3 cas ou plus","Il viole l'étape 2 : ne jamais escalader sans avoir confirmé l'anomalie dans Admin","Il viole l'étape 4 : il aurait dû attendre la fin de la journée","Il viole l'étape 3 : il n'a pas collecté assez d'exemples"],
+ c:1,e:"Règle absolue : ne jamais escalader sans avoir vérifié et confirmé l'anomalie dans Admin (étape 2). Si l'anomalie vient en réalité du côté chauffeur (mauvaise manipulation, photos soumises en retard…), l'escalade est inutile et fait perdre du temps à l'équipe Bolt."},
+
+{s:1,
+ q:"Combien d'exemples de cas minimum doit-on fournir dans une escalade ?",
+ o:["1 exemple suffit pour illustrer le problème","2 à 3 exemples minimum avec les 4 informations requises","5 exemples minimum pour confirmer le pattern","Autant que possible — pas de minimum défini"],
+ c:1,e:"Minimum 2-3 exemples de cas avec les 4 informations obligatoires (Driver ID, plaque, ticket Beehive, contexte). Ces exemples permettent à l'équipe Bolt de retrouver les cas immédiatement dans Admin et de confirmer l'anomalie de leur côté."},
+
+// ══ S3 — Template & champs ══
+{s:2,
+ q:"Que doit contenir obligatoirement la première ligne d'un message d'escalade ?",
+ o:["Le nom de l'agent et la date uniquement","🚨 [ESCALADE BRANDED CARS] — Anomalie / Cas récurrents avec le type de problème","Le nombre de cas et la période uniquement","L'urgence et le Driver ID principal"],
+ c:1,e:"La première ligne du template est : 🚨 [ESCALADE BRANDED CARS] — Anomalie / Cas récurrents, suivie du type de problème (PAIEMENT / VÉRIFICATION PHOTO / STICKER / AUTRE). Ce format standardisé permet à l'équipe Bolt d'identifier immédiatement la nature de l'escalade."},
+
+{s:2,
+ q:"Un agent envoie ce message. Quel champ est manquant ?",
+ extra:sit("<strong>🚨 [ESCALADE BRANDED CARS]</strong> — Anomalie / Cas récurrents  |  Type : PAIEMENT\n📅 Période : Juillet 2026\n🔢 Nombre de cas : 4 cas\n⚠️ Problématique : Paiement variable manquant malgré SUCCESS\n📋 Exemples : DRV-845921 | AB-123-CD | #TICKET-44821 | 47 courses, 0 paiement\n💬 Contexte : Admin confirme SUCCESS. Aucun paiement dans PAYMENT CAMPAIGNS.\n<strong>👤 Marie D.   📆 29/07/2026</strong>"),
+ o:["Le Driver ID — il manque dans les exemples","Le niveau d'urgence — le champ 🚦 Urgence est absent","La ville concernée — elle n'est pas mentionnée","Il ne manque rien — ce message est complet"],
+ c:1,e:"Le champ 🚦 Urgence est absent. C'est un champ obligatoire du template. L'agent doit cocher le niveau approprié : [ ] Normale  [ ] Élevée (impact paiement)  [ ] Critique (bloquant). Sans ce champ, l'équipe Bolt ne peut pas prioriser correctement le traitement."},
+
+{s:2,
+ q:"Que doit-on renseigner dans le champ 'Contexte & observations' ?",
+ o:["Uniquement le nombre de chauffeurs impactés","Les vérifications déjà faites dans Admin, l'hypothèse de cause et l'impact estimé","Le nom des chauffeurs concernés et leur ville","La date de la dernière vérification photo des chauffeurs impactés"],
+ c:1,e:"Le contexte & observations doit inclure : les vérifications déjà effectuées (Admin, fichier de paiement), l'hypothèse sur la cause du problème, et l'impact estimé (quelle ville, combien de chauffeurs, depuis quand). Ce champ évite à l'équipe Bolt de refaire les vérifications déjà effectuées par l'agent."},
+
+{s:2,
+ q:"Quelle est la différence entre 'Période relevée' et 'Nombre de cas relevés' ?",
+ o:["Ce sont deux façons de dire la même chose","Période = mois ou semaine d'observation des cas. Nombre de cas = total de tickets concernés par cette problématique sur la période","Période = durée de résolution estimée. Nombre = nombre de chauffeurs impactés","Période = date d'envoi de l'escalade. Nombre = nombre de jours depuis la première occurrence"],
+ c:1,e:"Période relevée : mois ou semaine durant laquelle les cas ont été observés (ex : 'Semaine du 14 au 20 juillet'). Nombre de cas : total de tickets concernés sur cette période (ex : '8 cas sur la période'). Ce sont deux informations distinctes et complémentaires."},
+
+{s:2,
+ q:"Selon le guide, que doit faire l'agent avec ses tickets habituels pendant qu'une escalade est en cours ?",
+ o:["Suspendre le traitement des tickets liés au problème en attendant la réponse","Transférer tous les tickets au Team Lead","Continuer à traiter les tickets normalement en parallèle de l'escalade","Ne plus ouvrir de nouveaux tickets sur le sujet concerné"],
+ c:2,e:"L'agent doit continuer à traiter les tickets normalement en parallèle de l'escalade. L'escalade ne suspend pas le traitement individuel des cas. Les deux actions sont complémentaires : l'escalade remonte l'anomalie systémique pendant que l'agent continue à aider les chauffeurs individuellement."},
+
+// ══ S4 — Urgence & cas pratiques ══
+{s:3,
+ q:"Quel niveau d'urgence choisir si un problème est détecté tôt dans le mois et peut être corrigé avant le versement ?",
+ o:["Normale — pas de blocage immédiat","Élevée — impact sur le paiement, traitement souhaité sous 24h","Critique — remontée immédiate requise","Aucun niveau — attendre confirmation de l'équipe Bolt"],
+ c:1,e:"Niveau Élevée : impact sur le paiement d'un ou plusieurs chauffeurs, traitement souhaité sous 24h. Si le problème est détecté tôt et peut être corrigé avant le versement, c'est Élevée (pas Critique). Critique est réservé aux situations avec plusieurs chauffeurs bloqués ou paiements incorrects à grande échelle."},
+
+{s:3,
+ q:"Plusieurs chauffeurs contactent le support le 30 du mois : aucun n'a reçu son paiement variable. Quel niveau d'urgence ?",
+ extra:sit("C'est le <strong>30 juillet</strong>. En une heure, <strong>6 chauffeurs</strong> de villes différentes signalent n'avoir reçu aucun paiement variable. Le versement était attendu ce soir."),
+ o:["Normale — le paiement peut être versé le lendemain","Élevée — impact paiement, traitement sous 24h","Critique — plusieurs chauffeurs bloqués, paiements incorrects à grande échelle, remontée immédiate","Aucune escalade nécessaire — attendre 48h"],
+ c:2,e:"Critique : plusieurs chauffeurs bloqués + paiements incorrects à grande échelle + versement attendu ce soir → remontée immédiate requise. C'est exactement le cas typique du niveau Critique selon le guide : 'Plusieurs chauffeurs sans paiement à la fin du mois → Critique'."},
+
+{s:3,
+ q:"Un agent observe qu'une photo de vérification a été validée comme FAILED alors qu'elle semble conforme. C'est le seul cas observé. Quel niveau d'urgence ?",
+ extra:sit("Un seul chauffeur contacte le support. Sa photo semble conforme mais le statut affiche <strong>FAILED</strong>. Aucun autre cas similaire cette semaine."),
+ o:["Critique — tout cas FAILED est une urgence critique","Élevée — impact paiement potentiel si le chauffeur ne peut pas resoumettre","Normale — un seul cas isolé, peut attendre le rapport quotidien","Pas d'escalade — traiter normalement via le process habituel"],
+ c:2,e:"Un seul cas FAILED isolé = Normale. Le cas peut attendre le prochain rapport quotidien, il n'y a pas de blocage immédiat (le chauffeur peut resoumettre ses photos). Si d'autres cas similaires apparaissent (≥ 3 sur la semaine), réévaluer le niveau d'urgence."},
+
+{s:3,
+ q:"Un agent envoie une escalade avec le niveau Normale pour un bug Admin qui empêche le traitement de tous les tickets Branded Cars. Est-ce correct ?",
+ extra:sit("Bug Admin détecté : <strong>impossible d'accéder à Verification Requests</strong> depuis 30 minutes. Aucun ticket Branded Cars ne peut être traité. L'agent envoie une escalade niveau <strong>Normale</strong>."),
+ o:["Oui — un bug Admin est toujours Normale car il sera corrigé automatiquement","Non — un bug bloquant l'ensemble du traitement des tickets est Critique, pas Normale","Oui — seul un impact direct sur le paiement justifie un niveau Élevée ou Critique","Non — un bug Admin devrait être signalé par email, pas dans le channel Slack"],
+ c:1,e:"Bug bloquant = Critique. Un bug empêchant le traitement de TOUS les tickets Branded Cars = plusieurs agents bloqués + impact sur les chauffeurs en attente de réponse = remontée immédiate. Le niveau Normale est réservé aux cas sans blocage immédiat. Règle : en cas de doute, préférer le niveau supérieur."},
+
+{s:3,
+ q:"Quelle est la bonne attitude si l'agent n'est pas sûr que l'information mérite une escalade ?",
+ o:["Ne rien faire et attendre que le problème se confirme","Envoyer l'escalade — mieux vaut remonter une info qui n'en valait pas la peine que laisser passer une anomalie silencieuse","Demander l'avis de 3 collègues avant d'escalader","Attendre d'avoir au moins 5 cas confirmés avant d'agir"],
+ c:1,e:"Règle de base : en cas de doute, escalader. Mieux vaut remonter une information qui n'en valait pas la peine que laisser passer une anomalie silencieuse. L'équipe Bolt préfère trop d'alertes que pas assez. Cela s'applique aussi au niveau d'urgence : en cas de doute, choisir le niveau supérieur."},
+];
+
+const sc_s=[0,0,0,0];
+const ct_s=[0,0,0,0];
+let answered=0,score=0,detail=[];
+
+function build(){
+  const z=document.getElementById('qz');z.innerHTML='';
+  answered=0;score=0;detail=[];sc_s.fill(0);ct_s.fill(0);upd();
+  let lastS=-1;
+  QS.forEach((q,i)=>{
+    const sc=SECS[q.s];
+    if(q.s!==lastS){
+      const sep=document.createElement('div');sep.className='sep';
+      sep.innerHTML=`<div class="sep-l" style="background:${sc.color};height:2px;"></div>
+        <span style="color:${sc.dark};background:${sc.bg};border:2px solid ${sc.color};border-radius:7px;padding:5px 14px;white-space:nowrap;font-size:12px;">${sc.id} — ${sc.name} (${sc.count} Q)</span>
+        <div class="sep-l" style="background:${sc.color};height:2px;"></div>`;
+      z.appendChild(sep);lastS=q.s;
+    }
+    const nInS=QS.slice(0,i).filter(x=>x.s===q.s).length+1;
+    const card=document.createElement('div');card.className='card';card.id=`q${i}`;
+    card.innerHTML=`
+      <div class="card-h">
+        <div class="qnum" style="background:${sc.color};">${i+1}</div>
+        <span class="qtag" style="color:${sc.dark};background:${sc.bg};border-color:${sc.color};">${sc.id} · Q${nInS}/${sc.count}</span>
+      </div>
+      <div class="qtext">${q.q}</div>
+      ${q.extra||''}
+      <div class="opts">${q.o.map((o,j)=>`<label class="opt" id="o${i}_${j}"><input type="radio" name="q${i}" value="${j}" onchange="pick(${i})"><span>${o}</span></label>`).join('')}</div>
+      <div class="fb" id="fb${i}"></div>
+      <div class="card-f"><button class="btn-val" id="bv${i}" onclick="val(${i})" disabled>Valider</button></div>`;
+    z.appendChild(card);
+  });
+}
+
+function pick(i){document.getElementById(`bv${i}`).disabled=false;}
+
+function val(i){
+  const q=QS[i];let sel=-1;
+  document.querySelectorAll(`input[name="q${i}"]`).forEach(r=>{if(r.checked)sel=+r.value;});
+  if(sel<0)return;
+  const ok=sel===q.c;
+  if(ok){score++;sc_s[q.s]++;}
+  answered++;ct_s[q.s]++;
+  detail[i]={ok};
+  q.o.forEach((_,j)=>{
+    const el=document.getElementById(`o${i}_${j}`);el.classList.add('off');
+    if(j===q.c){el.classList.add(sel===j?'ok':'missed');if(sel!==j){const sp=document.createElement('span');sp.textContent='✅ ';el.insertBefore(sp,el.firstChild);}}
+    else if(j===sel){el.classList.add('ko');const sp=document.createElement('span');sp.textContent='❌ ';el.insertBefore(sp,el.firstChild);}
+  });
+  const fb=document.getElementById(`fb${i}`);
+  fb.className=`fb show ${ok?'ok':'ko'}`;
+  fb.innerHTML=`<strong>${ok?'✅ Bonne réponse !':'❌ Mauvaise réponse.'}</strong> ${q.e}`;
+  const b=document.getElementById(`bv${i}`);b.disabled=true;
+  b.textContent=ok?'✅ Validé':'❌ Validé';
+  b.style.background=ok?'#1A6B3C':'#C0392B';
+  upd();
+  if(answered===QS.length)setTimeout(showScore,600);
+}
+
+function upd(){
+  const p=Math.round(answered/QS.length*100);
+  document.getElementById('pn').textContent=`${answered}/${QS.length}`;
+  document.getElementById('pb').style.width=p+'%';
+}
+
+function showScore(){
+  const t=QS.length,p=Math.round(score/t*100),pass=p>=80;
+  document.getElementById('sc-ok').textContent=score;
+  document.getElementById('sc-ko').textContent=t-score;
+  document.getElementById('sc-pt').textContent=p+'%';
+  const sn=document.getElementById('scn');sn.textContent=`${score} / ${t}`;sn.style.color=pass?'#2A9C64':'#C0392B';
+  const sl=document.getElementById('scl');sl.style.color=pass?'#7FB87A':'#F5A89A';
+  const bn=document.getElementById('banner');
+  if(p>=90){sl.textContent='Maîtrise complète du format d\'escalade 🎉';bn.style.cssText='background:#DEF0E5;border-color:#2A9C64;color:#1A6B3C;';bn.innerHTML='<strong>Félicitations !</strong> Tu maîtrises parfaitement quand et comment envoyer une escalade. Tu peux identifier, préparer et envoyer des escalades conformes en toute autonomie.';}
+  else if(p>=80){sl.textContent='Niveau opérationnel atteint ✅';bn.style.cssText='background:#DEF0E5;border-color:#2A9C64;color:#1A6B3C;';bn.innerHTML='<strong>Quiz réussi !</strong> Tu atteins le seuil de 80 %. Relis les questions manquées pour consolider ta maîtrise du format.';}
+  else if(p>=60){sl.textContent='Insuffisant — à retravailler';bn.style.cssText='background:#FEF9E7;border-color:#B7950B;color:#7A5A00;';bn.innerHTML='<strong>Score insuffisant.</strong> Relis les slides sur le format d\'escalade (les 4 étapes, le template, les niveaux d\'urgence) avant de recommencer.';}
+  else{sl.textContent='Score trop faible — revoir le guide';bn.style.cssText='background:#FADBD8;border-color:#C0392B;color:#7B241C;';bn.innerHTML='<strong>Score insuffisant.</strong> Reprends le guide format d\'escalade depuis le début avant de repasser ce quiz.';}
+  const rows=document.getElementById('ms-rows');rows.innerHTML='';
+  SECS.forEach((sc,i)=>{
+    const pct=Math.round(sc_s[i]/sc.count*100);
+    const fill=pct>=80?sc.color:(pct>=60?'#B7950B':'#C0392B');
+    rows.innerHTML+=`<div class="ms-r">
+      <div class="ms-l" style="color:${sc.dark};font-weight:600;">${sc.id} — ${sc.name}</div>
+      <div class="ms-b"><div class="ms-f" style="width:${pct}%;background:${fill};"></div></div>
+      <div class="ms-n" style="color:${fill};">${sc_s[i]}/${sc.count}</div>
+    </div>`;
+  });
+  document.getElementById('score').style.display='block';
+  document.getElementById('score').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function send(){
+  const prenom=document.getElementById('fp').value.trim();
+  const nom=document.getElementById('fn').value.trim();
+  const ss=document.getElementById('ss'),bs=document.getElementById('bs');
+  if(!prenom||!nom){ss.className='sstatus ko';ss.textContent='⚠️ Merci de renseigner ton prénom et nom.';return;}
+  bs.disabled=true;ss.className='sstatus loading';ss.textContent='⏳ Envoi en cours…';
+  const t=QS.length,p=Math.round(score/t*100);
+  const now=new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
+  const data={prenom,nom,date:now,score:`${score}/${t}`,pourcentage:`${p}%`,
+    statut:p>=80?'RÉUSSI':'ÉCHOUÉ',
+    s1:`${sc_s[0]}/5`,s2:`${sc_s[1]}/5`,s3:`${sc_s[2]}/5`,s4:`${sc_s[3]}/5`,
+    quiz:'escalade'};
+  const qs=Object.entries(data).map(([k,v])=>`${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
+  const img=new Image();
+  img.onload=img.onerror=function(){
+    ss.className='sstatus ok';
+    ss.innerHTML=`✅ <strong>Résultats envoyés !</strong> Merci ${prenom}, ton score de ${p}% a été enregistré.`;
+    bs.textContent='✅ Envoyé';
+  };
+  img.src=URL_GAS+'?'+qs;
+}
+function restart(){document.getElementById('score').style.display='none';build();window.scrollTo({top:0,behavior:'smooth'});}
+build();
+</script>
+</body>
+</html>
